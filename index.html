@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💝 Árbol de Amor Zaret</title>
+    
+    
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600&family=Playfair+Display:wght@700;900&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="Css/style.css">
+    <link rel="stylesheet" href="Css/style_mobile.css" media="only screen and (max-width: 600px)">
+    
+    <style>
+      .tree-container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 520px;
+        height: 520px;
+        z-index: 2;
+      }
+      
+      .animated-heart {
+        transform-origin: center;
+        animation: beat 1.5s ease-in-out infinite;
+      }
+      
+      @keyframes beat {
+        0%, 100% { transform: scale(1); }
+        15% { transform: scale(1.15); }
+        30% { transform: scale(0.95); }
+        45% { transform: scale(1.1); }
+        60% { transform: scale(1); }
+      }
+      
+      /* Cursor personalizado de corazón */
+      body {
+        cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><text y="20" font-size="20" fill="%23ff69b4">♥</text></svg>'), auto;
+      }
+      
+      /* Partículas brillantes */
+      @keyframes sparkle {
+        0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+        50% { opacity: 1; transform: scale(1) rotate(180deg); }
+      }
+      
+      .sparkle {
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        background: radial-gradient(circle, #fff 0%, #ff69b4 100%);
+        border-radius: 50%;
+        pointer-events: none;
+        animation: sparkle 2s ease-in-out infinite;
+        z-index: 20;
+      }
+    </style>
+</head>
+<body>
+    <!-- Contenedor de objetos flotantes -->
+    <div id="floating-objects"></div>
+    
+    <!-- Texto de dedicatoria -->
+    <div class="dedication-text" id="dedication-text">
+      <div class="signature" id="signature"></div>
+    </div>
+    
+    <!-- Cuenta regresiva -->
+    <div class="countdown" id="countdown"></div>
+    
+    <!-- Contenedor del árbol SVG -->
+    <div class="tree-container" id="tree-container"></div>
+    
+    <!-- Audio de fondo -->
+    <audio src="Music/music1.mp3" id="bg-music" preload="auto" autoplay loop></audio>
+    
+    <!-- Script principal -->
+    <script src="Js/script.js"></script>
+    
+    <!-- Partículas brillantes adicionales -->
+    <script>
+        // Agregar partículas brillantes aleatorias
+        function createSparkles() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.animationDelay = Math.random() * 2 + 's';
+                    sparkle.style.animationDuration = (2 + Math.random() * 2) + 's';
+                    document.body.appendChild(sparkle);
+                }, i * 200);
+            }
+        }
+        
+        // Crear partículas después de que cargue la página
+        window.addEventListener('load', () => {
+            setTimeout(createSparkles, 3000);
+        });
+    </script>
+</body>
+</html>
